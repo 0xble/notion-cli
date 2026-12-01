@@ -15,7 +15,7 @@ only to `origin`; never push to `upstream`.
   refreshable authentication honestly.
 - Official API search, local-image upload, page properties/icons, and data-source
   reads retain their tests; source sync, publication, installation, and runtime
-  activation are separate stages requiring separate authorization and proof.
+  activation are separate stages, each with its own proof.
 
 ## Active patches
 
@@ -38,14 +38,15 @@ Every run resolves upstream's live default branch before fetching it, then fetch
 `origin` and `upstream` separately, reconciles `main` onto latest
 `upstream/$UPSTREAM_DEFAULT`, preserves only active recorded patches, live-checks
 each typed upstream record, and runs `mise run test && mise run build` before
-authorized publication. Update this contract with any patch addition/change/retirement;
+publication. Update this contract with any patch addition/change/retirement;
 missing or stale coverage blocks publication. Immediately before `Updated` or
 `Already current`, resolve and fetch upstream's live default branch again and require
-zero upstream-only commits; otherwise report `Blocked` with failed stage, exact refs,
-and evidence. Publish to `origin` or report that concrete blocker.
+zero upstream-only commits; otherwise fix and retry.
+Resolve conflicts with a recorded patch in the fork PR, keeping upstream behavior plus the patch's intent and adding or keeping its regression test. Fix failing gates and retry under the normal reviewed path, never weakening a test or gate. Publish to `origin`, then run
+the repository install path and verify the installed command. Escalate to Brian only when a patch's intent cannot be preserved, the same fix fails twice, rollback fires twice, or the change crosses money, credentials, production-customer systems, or routing outside this contract.
 
 ## Verify
 
-Require a fresh final fetch with zero upstream-only commits and, after authorized
-publication, local `main` SHA equal to `origin/main`. Installed/runtime SHA proof
-is required only for separately authorized later stages.
+Require a fresh final fetch with zero upstream-only commits and, after publication,
+local `main` SHA equal to `origin/main`. After installation, require installed/runtime
+SHA proof.
