@@ -5,7 +5,7 @@
 Maintained fork: `0xble/notion-cli` of `lox/notion-cli`; the maintained branch is
 `main`. The named upstream branch means upstream's live default branch, resolved on
 every run before fetching; it is not statically pinned to `main`. Canonical checkout:
-`/Users/brianle/notion-cli`. Accepted upstream
+`/Users/brianle/Repos/notion-cli`. Accepted upstream
 baseline: `aa6f492f0f70175ceb6620b213f4a5ee2c347024` (fetched 2026-09-09). Publish
 only to `origin`; never push to `upstream`.
 
